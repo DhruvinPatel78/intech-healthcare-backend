@@ -14,6 +14,7 @@ import productRoutes from './routes/product.routes.js';
 import categoryRoutes from './routes/category.routes.js';
 import inquiryRoutes from './routes/inquiry.routes.js';
 import quoteRoutes from './routes/quote.routes.js';
+import brochureRoutes from './routes/brochure.routes.js';
 
 // Load environment variables
 dotenv.config();
@@ -129,6 +130,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/inquiries', inquiryRoutes);
 app.use('/api/quotes', quoteRoutes);
+app.use('/api/brochure', brochureRoutes);
 
 // 404 handler - Express v5: Don't use '*' as path parameter
 app.use((req, res) => {
