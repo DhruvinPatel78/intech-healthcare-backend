@@ -123,7 +123,7 @@ export const createProduct = async (
       description: req.body.description,
       category: req.body.category,
       categoryId: categoryId,
-      casNo: req.body.casNo || "",
+      casNo: typeof req.body.casNo === "string" ? req.body.casNo.trim() : "",
       visible: req.body.visible === "true" || req.body.visible === true,
       quoteVisible: req.body.quoteVisible === "true" || req.body.quoteVisible === true || req.body.quoteVisible === undefined,
       info: req.body.info || "",
@@ -221,6 +221,9 @@ export const updateProduct = async (
     if (req.body.quoteVisible !== undefined) {
       updateData.quoteVisible =
         req.body.quoteVisible === "true" || req.body.quoteVisible === true;
+    }
+    if (req.body.casNo !== undefined) {
+      updateData.casNo = String(req.body.casNo).trim();
     }
 
     // Update categoryId if category name is being changed
